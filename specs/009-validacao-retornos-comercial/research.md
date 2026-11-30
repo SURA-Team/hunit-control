@@ -272,3 +272,10 @@ continuam os do projeto. A produção não foi tocada.
 | R-07 | Na primeira rodada depois do `setup`, as 7 linhas que já esperavam (3 retornos e 4 relatos) passaram para a aba nova; "A cobrar" ficou com 30 linhas; nenhum aviso no log |
 
 Os cenários 3.1 a 3.22 foram aprovados pelo usuário em 30/11/2026, na planilha de teste e no app 0.6.0 nas duas janelas (operador e consulta), sem ajustes pedidos. Os testes da 3.22 foram feitos com o app 0.5.1. **Homologação aprovada.**
+
+## Produção sem o desenho da UX
+
+Em 30/11/2026, depois da homologação, o usuário decidiu ir para a produção com as telas atuais, feitas
+com os componentes que já existem (R-08). As tarefas da UX (T002, T016, T024 e T027) e a marcação no
+Figma (T032) ficam para depois da produção: quando o desenho chegar, os ajustes de tela entram numa
+versão nova do app, sem mudar o servidor nem o contrato.
