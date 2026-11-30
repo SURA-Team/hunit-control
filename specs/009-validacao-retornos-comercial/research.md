@@ -256,3 +256,19 @@ O que a implementação decidiu ou descobriu além do plano:
   (rotas validadas contra o OpenAPI) e os da US2 em `commercial-awaiting-tab.test.ts`, com o relógio
   simulado. Os testes da 008 que descreviam as regras antigas foram atualizados
   (`commercial-reports.test.ts` e os e2e `cancellation.test.ts` e `screens-capture.test.ts`).
+
+## Homologação
+
+Montada em 27/11/2026 com o código da branch (commit `a78ef27`), no projeto `hunit-homolog` do PC do
+servidor. Ela rodou a partir da worktree `C:\Dev\desenvolvimento\hunit-control-009`, que recebeu uma
+cópia do `.env.homolog`. A pilha anterior tinha subido da pasta de desenvolvimento, e o clone
+`C:\hunit-homolog\hunit-control` do README não existe mais. Os volumes, as chaves e o certificado
+continuam os do projeto. A produção não foi tocada.
+
+| # | Resultado |
+|---|---|
+| 3.1 | Antes do `setup`, o `check` sai com o código 4 ("a aba \"Aguardando validação do Financeiro\" não existe") e o servidor não escreve na planilha (`layout_invalid` no log) |
+| 3.2 | O `setup` cria a aba nova e diz quais abas já existiam; o `check` dá OK nas três abas |
+| R-07 | Na primeira rodada depois do `setup`, as 7 linhas que já esperavam (3 retornos e 4 relatos) passaram para a aba nova; "A cobrar" ficou com 30 linhas; nenhum aviso no log |
+
+Os cenários 3.1 a 3.22 foram aprovados pelo usuário em 30/11/2026, na planilha de teste e no app 0.6.0 nas duas janelas (operador e consulta), sem ajustes pedidos. Os testes da 3.22 foram feitos com o app 0.5.1. **Homologação aprovada.**
