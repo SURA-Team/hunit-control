@@ -3,7 +3,7 @@
  * contracts/api-changes.md). Datas em ISO 8601; nenhum campo fora do contrato.
  */
 import type { components } from '@hunit/contracts';
-import { amountToCharge, lineRestoreDeadline } from '@hunit/domain';
+import { amountToCharge, isSituationReturn, lineRestoreDeadline } from '@hunit/domain';
 import type { DispatchEvent } from '../dispatches/events.js';
 import type {
   CommercialEventRecord,
@@ -114,7 +114,19 @@ export function toDispatchEventView(event: DispatchEvent): Schemas['CommercialDi
   };
 }
 
-export function toCommercialLineView(line: CommercialLineDetail, now: Date): CommercialLineView {
+/** Aba da planilha no formato da API (specs/009). */
+const SHEET_TAB_VIEW = {
+  toCharge: 'to_charge',
+  awaitingValidation: 'awaiting_validation',
+  done: 'done',
+} as const;
+
+export function toCommercialLineView(
+  line: CommercialLineDetail,
+  now: Date,
+  /** A aba calculada pela regra da rodada (specs/009); sem ela, a do estado da linha. */
+  sheetTab?: keyof typeof SHEET_TAB_VIEW | null,
+): CommercialLineView {
   const inSheet = line.removedFromSheetAt === null;
   const restorable =
     line.state === 'cancelled' &&
@@ -124,6 +136,13 @@ export function toCommercialLineView(line: CommercialLineDetail, now: Date): Com
     state: line.state,
     inSheet,
     tab: inSheet ? (line.state === 'open' ? 'to_charge' : 'done') : null,
+    sheetTab: !inSheet
+      ? null
+      : sheetTab
+        ? SHEET_TAB_VIEW[sheetTab]
+        : line.state === 'open'
+          ? 'to_charge'
+          : 'done',
     firstSentAt: iso(line.firstSentAt),
     lastSentAt: iso(line.lastSentAt),
     lastDispatchId: line.lastDispatchId,
@@ -223,10 +242,22 @@ export function toReportProblemView(
   };
 }
 
+/**
+ * Retorno do Comercial no formato da 1.7.0; `null` para o retorno de situação livre (specs/009,
+ * research R-03), que vai em `situationReturns`.
+ */
 export function toCommercialReturnView(
   row: CommercialReturnDetail,
   expectedAmount: string | null,
-): CommercialReturnView {
+): CommercialReturnView | null {
+  if (
+    isSituationReturn(row.chargeSituationKind) ||
+    row.authorizationCode === null ||
+    row.chargeHotel === null ||
+    row.chargedAmount === null
+  ) {
+    return null;
+  }
   return {
     id: row.id,
     authorizationCode: row.authorizationCode,

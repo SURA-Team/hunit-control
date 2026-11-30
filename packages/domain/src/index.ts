@@ -85,6 +85,7 @@ export {
   MAX_RETURN_TEXT_LENGTH,
   RETURN_PROBLEM_PREFIXES,
   describeReturnReading,
+  isSituationReturn,
   parseChargeDate,
   parseChargedAmount,
   readReturn,
@@ -106,6 +107,7 @@ export {
   type ReturnProblem,
   type ReturnSnapshot,
   type SheetCellValue,
+  type SituationReturnValues,
 } from './commercial-return.js';
 export {
   DISPATCH_INELIGIBILITY_REASONS,
@@ -132,7 +134,9 @@ export {
   CANCELLED_LINE_SITUATION_NAME,
   CLASSIFICATION_NAMES,
   COMMERCIAL_SHEET_HEADERS,
+  AWAITING_TAB_DELAY_MINUTES,
   COMMERCIAL_SHEET_TABS,
+  sheetTabOf,
   COPY_HEADERS,
   DETAILED_SITUATION_NAMES,
   FINANCE_VALIDATION_TONES,
