@@ -104,6 +104,17 @@ describe('Page Objects de login e token contra as fixtures', () => {
     expect(await new TwoFactorPage(page).isShown()).toBe(true);
   });
 
+  it('aceita também o rótulo "Endereço de email" (sem hífen) na tela de usuário e senha', async () => {
+    await page.setContent(
+      readHtmlFixture('login.html', { action: '#' }).replace(
+        'Endereço de e-mail',
+        'Endereço de email',
+      ),
+    );
+
+    expect(await new LoginPage(page).isShown()).toBe(true);
+  });
+
   it('reconhece a página de login expirado', async () => {
     await show('page-expired.html');
     expect(await isLoginExpiredPage(page)).toBe(true);

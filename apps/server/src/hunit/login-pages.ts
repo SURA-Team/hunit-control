@@ -42,14 +42,20 @@ export class HunitEntryPage {
 }
 
 /**
- * Tela de usuário e senha (Keycloak do Hunit, research R-13): rótulos "Endereço de e-mail" e
- * "Senha".
+ * Rótulo do campo do usuário. Até 2026-12-21 a tela mostrava "Endereço de e-mail"; em 2026-12-22
+ * passou a mostrar "Endereço de email", sem hífen (research R-13). Os dois são aceitos.
+ */
+const USERNAME_FIELD_LABEL = /^\s*endereço de e-?mail\s*$/i;
+
+/**
+ * Tela de usuário e senha (Keycloak do Hunit, research R-13): rótulos "Endereço de e-mail" (ou
+ * "Endereço de email") e "Senha".
  */
 export class LoginPage {
   constructor(private readonly page: Page) {}
 
   get usernameField(): Locator {
-    return this.page.getByLabel('Endereço de e-mail', { exact: true });
+    return this.page.getByLabel(USERNAME_FIELD_LABEL);
   }
 
   get passwordField(): Locator {

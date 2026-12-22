@@ -312,14 +312,18 @@ SSO **Keycloak** (OpenID Connect com PKCE) em `login.hsystem.com.br`, realm `hsy
    item dizia que o redirecionamento era automático — o login falhava por esperar os campos.)*
 2. **Tela de credenciais** (`<title>Entrar em hsystem</title>`, `h1#kc-page-title` "Entrar na sua
    conta"): `form#kc-form-login`; label **"Endereço de e-mail"** → `input#username`; label
-   **"Senha"** → `input#password`; botão de envio `input#kc-login`.
+   **"Senha"** → `input#password`; botão de envio `input#kc-login`. *(Em 2026-12-22 o rótulo do
+   usuário passou a ser **"Endereço de email"**, sem hífen, e o topo da tela passou a mostrar a
+   marca "HSystem": três execuções de produção falharam com `hunit_screen_not_recognized` ao
+   esperar os campos depois de "Login único" — a evidência mostrou a tela com o rótulo novo. Os
+   dois rótulos são aceitos.)*
 3. `POST …/login-actions/authenticate` (form urlencoded) → **tela do token**:
    `form#kc-otp-login-form`; label **"Código do Autenticador"** no login real de 2026-11-11 (o HAR mostrava "Código de uso único"; os dois são aceitos) → `input#otp`; envio `input#kc-login`;
    `#kc-attempted-username` mostra o e-mail digitado (dado pessoal — anonimizar em fixtures).
 4. Após o token, o Keycloak devolve o código ao `hunit-api` (callback OIDC), que cria os cookies de
    sessão e redireciona para o SPA. **Não capturado** (o DevTools limpa o HAR na navegação).
 
-- **Page Objects**: localizar por label (`getByLabel('Endereço de e-mail')`, `getByLabel('Senha')`,
+- **Page Objects**: localizar por label (`getByLabel(/^endereço de e-?mail$/i)`, `getByLabel('Senha')`,
   `getByLabel('Código de uso único')`) e reconhecer a tela pelo título/`form#kc-*`. O sucesso do
   login é detectado pela chegada a `hunit.hsystem.com.br` e por `GetCurrentUser` = 200.
 - **Primeiro login real (2026-11-11, `hunit-login-check`, rodado pelo operador)**: três rodadas,
